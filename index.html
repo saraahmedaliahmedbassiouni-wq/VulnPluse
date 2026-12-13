@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnPulse</title>
+<meta name="claude:search" content="VulnPulse is a security risk check and vulnerability dashboard where anyone answers a few quick questions about the devices and systems they use and gets a 2027 forecast of the security holes most likely to hit them, with a score, ranked risks and fixes. It has a landing page, tabs, a step-by-step quiz, a results view with a side list and Next button, and a learn section with device tips. Dark navy and teal style with a heartbeat pulse animation, like a personal threat forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="logo" href="#home" aria-label="VulnPulse home">
+    <svg viewBox="0 0 44 52" aria-hidden="true"><path d="M22 2 41 9v17c0 12-8 20-19 24C11 46 3 38 3 26V9z" fill="#0f1b2d" stroke="#2dd4bf" stroke-width="3.5"/><path d="M9 28h7l3-7 4 13 3-8h9" fill="none" stroke="#2dd4bf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="16" r="3" fill="#f0505a"/></svg>
+    <span>Vuln<b>Pulse</b></span>
+  </a>
+  <div class="tabs" role="tablist" id="tabs">
+    <a href="#home" data-v="home">Home</a>
+    <a href="#check" data-v="check">Check my risk</a>
+    <a href="#dash" data-v="dash">Dashboard</a>
+    <a href="#learn" data-v="learn">Learn</a>
+    <a href="#how" data-v="how">How it works</a>
+    <i class="ink" id="ink"></i>
+  </div>
+  <a class="gh tg" href="#" data-link="telegram" target="_blank" rel="noopener" aria-label="Chat with the VulnPulse Telegram bot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>
+    <span>Ask the bot</span>
+  </a>
+  <a class="gh" id="gh" href="#" data-link="github" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+    <span>GitHub</span>
+  </a>
+</nav>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+  <div class="hero band">
+    <div class="wrap hgrid">
+      <div class="htext">
+        <p class="kick"><span class="dot"></span> Live forecast · 2027</p>
+        <h1>Hackers already know your weak spots. <em>Now you will too.</em></h1>
+        <p class="lead">Answer a few quick questions. See which security holes are coming for you next year, and how to close them.</p>
+        <div class="choices">
+          <a class="choice main" href="#check">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <span><b>Check my risk</b><small>1 minute · 3 or 5 questions</small></span>
+          </a>
+          <a class="choice" href="#learn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>
+            <span><b>Learn more</b><small>Tips, advice for your devices</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="radar" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle class="ring r1" cx="200" cy="200" r="70"/><circle class="ring r2" cx="200" cy="200" r="70"/><circle class="ring r3" cx="200" cy="200" r="70"/>
+          <circle cx="200" cy="200" r="120" class="grid"/><circle cx="200" cy="200" r="175" class="grid"/>
+          <g class="sweep"><path d="M200 200 L200 25 A175 175 0 0 1 351 112 Z"/></g>
+          <circle class="blip b1" cx="290" cy="120" r="6"/><circle class="blip b2" cx="110" cy="270" r="5"/><circle class="blip b3" cx="300" cy="290" r="5"/><circle class="blip b4" cx="95" cy="140" r="4"/>
+          <path d="M200 120 239 134v34c0 24-16 40-39 48-23-8-39-24-39-48v-34z" fill="#0f1b2d" stroke="#2dd4bf" stroke-width="5"/>
+          <path class="beat" d="M60 200h110l12-28 16 56 12-32 10 4h120"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="band stats">
+    <div class="wrap sgrid">
+      <div><b class="cnt" data-n="0" id="s-day">0</b><span>new security holes a day, expected in 2027</span></div>
+      <div><b class="cnt" data-n="10">0</b><span>years of real hacking data</span></div>
+      <div><b class="cnt" id="s-types" data-n="0">0</b><span>types of holes tracked</span></div>
+      <div><b class="cnt" id="s-acc" data-n="0">0</b><span>of top 10 types predicted right (test)</span></div>
+    </div>
+  </div>
+
+  <div class="band fam">
+    <div class="wrap">
+      <h2>One pulse, many views</h2>
+      <p class="mut">The risk check is one part of the VulnPulse platform.</p>
+      <div class="fgrid" id="fam"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECK (wizard) ============ -->
+<section class="view" id="v-check" hidden>
+  <div class="band"><div class="wrap narrow">
+    <div class="mode" id="mode">
+      <button type="button" data-m="quick" class="on">Quick (3)</button>
+      <button type="button" data-m="adv">Advanced (5)</button>
+    </div>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="mut stepno" id="stepno"></p>
+    <div class="qcard" id="q"></div>
+    <div class="nav2">
+      <button type="button" class="ghost" id="back">Back</button>
+      <button type="button" class="ghost" id="clr">Clear all</button>
+      <button type="button" class="prim" id="next">Next</button>
+    </div>
+    <div class="ex">
+      <p class="mut small">Or start from an example</p>
+      <div class="pre" id="pre"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="view" id="v-results" hidden>
+  <div class="band"><div class="wrap">
+    <div class="sum" id="sum"></div>
+    <div class="rgrid">
+      <aside class="side" id="side" aria-label="Your top risks"></aside>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="view" id="v-dash" hidden>
+  <div class="band"><div class="wrap">
+    <h2 class="vh">10 years of security holes, at a glance.</h2>
+    <div class="subtabs" id="dtabs">
+      <button type="button" data-d="tableau" class="on">Tableau dashboard</button>
+      <button type="button" data-d="powerbi">Power BI dashboard</button>
+      <button type="button" data-d="excel">Excel dashboard</button>
+    </div>
+    <div id="dpane"></div>
+  </div></div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="view" id="v-learn" hidden>
+  <div class="band"><div class="wrap">
+    <h2 class="vh">Close the doors before anyone knocks.</h2>
+    <div class="subtabs" id="ltabs">
+      <button type="button" data-l="why" class="on">Why VulnPulse</button>
+      <button type="button" data-l="tips">Quick tips</button>
+      <button type="button" data-l="rec">What hackers use most</button>
+      <button type="button" data-l="dev">Advice for your devices</button>
+    </div>
+    <div id="lpane"></div>
+  </div></div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="view" id="v-how" hidden>
+  <div class="band"><div class="wrap">
+    <h2 class="vh">How it works</h2>
+    <div class="cols">
+      <div class="hc"><h3>1. How many new holes in 2027</h3><div class="big" id="t27"></div><p class="mut">Our forecast of new holes next year.</p></div>
+      <div class="hc"><h3>2. Which types will show up</h3><p>The pizza grows, the slices stay the same. Tested on past years: "same slice" won.</p><div id="bt"></div><p class="mut small">Lower is better. <span id="hit"></span></p></div>
+      <div class="hc"><h3>3. Your personal score</h3><p>Fit to you × (40% how many + 35% how often used + 25% how bad).</p><p class="mut small">Online and slow updates raise the score.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<div class="lb" id="lb" hidden><button type="button" id="lbx" aria-label="Close">Close</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot" id="foot">
+  <b>VulnPulse</b><span class="mut">Feel the pulse of every vulnerability.</span>
+  <button type="button" id="info" aria-label="About the data" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  <div class="pop" id="pop" hidden>
+    <b>VulnPulse</b>
+    <p class="tag2">Feel the pulse of every vulnerability.</p>
+    <b style="display:block;margin-top:10px">About the data</b>
+    <p>NVD 2016–2026 (<span id="lab"></span> typed holes in 2026), CISA KEV, FIRST EPSS, Exploit-DB.</p>
+    <p>Forecast: VulnPulse model 1 (monthly trend). Hole types: model 2 (share of each type).</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="snaps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
